@@ -834,26 +834,34 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-1px);
 }
 
-/* 5-Category Asymmetric Layout using 12-col grid */
-.skill-frontend { grid-column: span 7; order: 1; }
-.skill-ai { grid-column: span 5; order: 2; }
-.skill-3d-card:nth-child(2) { grid-column: span 4; order: 3; } /* Backend */
-.skill-3d-card:nth-child(3) { grid-column: span 4; order: 4; } /* Languages */
-.skill-3d-card:nth-child(5) { grid-column: span 4; order: 5; } /* Tools */
+/* 5-Category Balanced Layout using 12-col grid */
+.skill-frontend,
+.skill-backend {
+  grid-column: span 6;
+}
+.skill-databases,
+.skill-languages,
+.skill-tools {
+  grid-column: span 4;
+}
 
 @media (max-width: 1024px) {
-  .skill-frontend, .skill-ai, 
-  .skill-3d-card:nth-child(2), .skill-3d-card:nth-child(3) {
+  .skill-frontend,
+  .skill-backend,
+  .skill-databases,
+  .skill-languages {
     grid-column: span 6;
   }
-  .skill-3d-card:nth-child(5) {
+  .skill-tools {
     grid-column: span 12;
   }
 }
 @media (max-width: 768px) {
-  .skill-frontend, .skill-ai, 
-  .skill-3d-card:nth-child(2), .skill-3d-card:nth-child(3), 
-  .skill-3d-card:nth-child(5) {
+  .skill-frontend,
+  .skill-backend,
+  .skill-databases,
+  .skill-languages,
+  .skill-tools {
     grid-column: span 12;
   }
   .skill-content { transform: none; }
@@ -1435,9 +1443,22 @@ h1, h2, h3, h4, h5, h6 {
    CERTIFICATES
    ========================================================================== */
 .certs-wrapper {
-  max-width: 440px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
   width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .certs-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .certs-wrapper {
+    grid-template-columns: 1fr;
+  }
 }
 
 .cert-card {
@@ -1490,6 +1511,14 @@ h1, h2, h3, h4, h5, h6 {
   background: linear-gradient(135deg, #ffffff 0%, #f1f3f4 100%);
   border-bottom: 2px solid #34A853;
 }
+.bg-nptel {
+  background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%);
+  border-bottom: 2px solid #d97706;
+}
+.bg-infosys {
+  background: linear-gradient(135deg, #0c4a6e 0%, #082f49 100%);
+  border-bottom: 2px solid #0284c7;
+}
 
 .cert-watermark {
   font-size: 8rem;
@@ -1497,7 +1526,8 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   transform: rotate(-15deg);
 }
-.bg-aws .cert-watermark, .bg-meta .cert-watermark {
+.bg-aws .cert-watermark, .bg-meta .cert-watermark,
+.bg-nptel .cert-watermark, .bg-infosys .cert-watermark {
   color: #ffffff;
 }
 .bg-google .cert-watermark {
